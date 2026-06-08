@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Makanan Khas Sumatera Barat</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink1: #FF4D8D;
+  --pink2: #FF85B3;
+  --pink3: #FFB6D0;
+  --pink-bg: #FFF0F6;
+  --pink-dark: #8B1A4A;
+  --pink-mid: #D63878;
+  --white: #FFFFFF;
+  --text: #3D0A20;
+  --text-soft: rgba(61,10,32,0.55);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--pink-bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+/* ── SAKURA CANVAS ── */
+#sakura-canvas {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── HEADER ── */
+header {
+  position: relative;
+  background: linear-gradient(135deg, #8B1A4A 0%, #D63878 50%, #FF4D8D 100%);
+  color: var(--white);
+  padding: 60px 40px 55px;
+  overflow: hidden;
+  text-align: center;
+  z-index: 1;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: -70px; right: -70px;
+  width: 280px; height: 280px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: -40px;
+  width: 200px; height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+
+.header-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #FFD6E8;
+  border: 1px solid rgba(255,255,255,0.35);
+  padding: 5px 16px;
+  border-radius: 20px;
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 900;
+  line-height: 1.1;
+  position: relative;
+  z-index: 1;
+}
+
+header h1 span {
+  font-style: italic;
+  color: #FFD6E8;
+}
+
+header p {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  position: relative;
+  z-index: 1;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 160px;
+  margin: 22px auto 0;
+  position: relative;
+  z-index: 1;
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.4);
+}
+.divider-dot {
+  width: 5px; height: 5px;
+  background: #FFD6E8;
+  border-radius: 50%;
+}
+
+/* ── SECTION LABEL ── */
+.section-label {
+  text-align: center;
+  padding: 44px 20px 8px;
+  position: relative;
+  z-index: 1;
+}
+.section-label h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--pink-mid);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* ── MENU GRID ── */
+.menu {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 18px;
+  padding: 20px 28px 44px;
+  max-width: 980px;
+  margin: auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(214,56,120,0.12);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(22px);
+  animation: cardIn 0.5s ease forwards;
+  position: relative;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  border: 1.5px solid transparent;
+  background: linear-gradient(135deg, rgba(255,77,141,0.3), rgba(255,182,208,0.1)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.card:hover {
+  transform: translateY(-8px) rotate(-0.5deg);
+  box-shadow: 0 20px 40px rgba(214,56,120,0.25);
+}
+
+.card:nth-child(1)  { animation-delay: 0.05s; }
+.card:nth-child(2)  { animation-delay: 0.10s; }
+.card:nth-child(3)  { animation-delay: 0.15s; }
+.card:nth-child(4)  { animation-delay: 0.20s; }
+.card:nth-child(5)  { animation-delay: 0.25s; }
+.card:nth-child(6)  { animation-delay: 0.30s; }
+.card:nth-child(7)  { animation-delay: 0.35s; }
+.card:nth-child(8)  { animation-delay: 0.40s; }
+.card:nth-child(9)  { animation-delay: 0.45s; }
+.card:nth-child(10) { animation-delay: 0.50s; }
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.card-img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  display: block;
+  background: var(--pink3);
+}
+
+.card-body { padding: 14px; }
+
+.card-num {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  color: var(--pink2);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 13px;
+  color: var(--text);
+}
+
+.card button {
+  width: 100%;
+  background: linear-gradient(135deg, var(--pink-mid), var(--pink1));
+  border: none;
+  color: white;
+  padding: 10px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: opacity 0.2s, transform 0.15s;
+  box-shadow: 0 4px 12px rgba(214,56,120,0.35);
+}
+
+.card button:hover {
+  opacity: 0.88;
+  transform: scale(0.97);
+}
+
+/* ── MODAL ── */
+#detail-wrapper {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+#detail-wrapper.active { display: flex; }
+
+.detail-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(139,26,74,0.6);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  animation: fadeIn 0.3s ease;
+}
+
+.detail-box {
+  position: relative;
+  background: var(--white);
+  border-radius: 20px;
+  max-width: 520px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 30px 80px rgba(139,26,74,0.4);
+}
+
+.detail-header {
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink-mid));
+  padding: 28px 28px 22px;
+  color: white;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px 20px 0 0;
+}
+
+.detail-header::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+}
+
+.detail-header::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; left: 20px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+}
+
+.detail-header .tag {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #FFD6E8;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.detail-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1.15;
+  position: relative;
+  z-index: 1;
+}
+
+.close-btn {
+  position: absolute;
+  top: 14px; right: 16px;
+  background: rgba(255,255,255,0.15);
+  border: none;
+  color: white;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+  z-index: 2;
+}
+.close-btn:hover { background: rgba(255,255,255,0.28); }
+
+.detail-img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.detail-content { padding: 26px 28px; }
+
+.detail-section { margin-bottom: 18px; }
+
+.detail-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--pink-mid);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.detail-section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--pink3);
+}
+
+.detail-content p {
+  font-size: 0.875rem;
+  line-height: 1.75;
+  color: var(--text-soft);
+}
+
+.detail-box::-webkit-scrollbar { width: 4px; }
+.detail-box::-webkit-scrollbar-thumb { background: var(--pink2); border-radius: 2px; }
+
+/* ── FOOTER ── */
+footer {
+  text-align: center;
+  padding: 32px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.footer-inner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-title {
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--text-soft);
+}
+
+.footer-cr {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--pink-dark), var(--pink1));
+  padding: 5px 16px 5px 12px;
+  border-radius: 20px;
+  color: white;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 14px rgba(214,56,120,0.35);
+}
+
+.footer-cr span.petal { font-size: 14px; }
+
+/* ── KEYFRAMES ── */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SAKURA CANVAS -->
+<canvas id="sakura-canvas"></canvas>
+
+<header>
+  <div class="header-tag">🍛 Kuliner Nusantara</div>
+  <h1>Cita Rasa<br><span>Sumatera Barat</span></h1>
+  <p>Warisan Rempah dari Ranah Minang</p>
+  <div class="divider"><div class="divider-dot"></div></div>
+</header>
+
+<div class="section-label">
+  <h2>10 Hidangan Pilihan</h2>
+</div>
+
+<div class="menu">
+
+  <div class="card" onclick="tampilkan('sanjai')">
+    <img class="card-img" src="https://i.imgur.com/COhxE9g.jpeg" alt="Kripik Sanjai">
+    <div class="card-body">
+      <div class="card-num">01</div>
+      <h3>Kripik Sanjai</h3>
+      <button>Lihat Detail</button>
+    </div>
+  </div>
+
+  <div class="card" onclick="tampilkan('rendang')">
+    <img class="card-img" src="https://i.imgur.com/H4kMh9m.jpeg" alt="Randang Daging Sapi">
+    <div class="card-body">
+      <div class="card-num">02</div>
+      <h3>Randang Daging Sapi</h3>
+      <button>Lihat Detail</button>
+    </div>
+  </div>
+
+  <div class="card" onclick="tampilkan('dendeng')">
+    <img class="card-img" src="https://i.imgur.com/fu8VxJo.jpeg" alt="Dendeng Balado">
+    <div class="card-body">
+      <div class="card-num">03</div>
+      <h3>Dendeng Balado</h3>
+      <button>Lihat Detail</button>
+    </div>
+  </div>
+
+  <div class="card" onclick="tampilkan('ayam')">
+    <img class="card-img" src="https://i.imgur.com/0knHVr5.jpeg" alt="Ayam Pop">
+    <div class="card-body">
+      <div class="card-num">04</div>
+      <h3>Ayam Pop</h3>
+      <button>Lihat Detail</button>
+    </div>
+  </div>
+
+  <div class="card" onclick="tampilkan('sate')">
+    <img class="card-img" src="https://i.imgur.com/zHXk9V8.jpeg" alt="Sate Padang">
+    <div class="card-body">
+      <div class="card-num">05</div>
+      <h3>Sate Padang</h3>
+      <button>Lihat Detail</button>
+    </div>
+  </div>
+
+  <div class="card" onclick="tampilkan('soto')">
+    <img class="card-img" src="https://i.imgur.com/pxLwbWa.jpeg" alt="Soto Padang">
+    <div class="card-body">
+      <div class="card-num">06</div>
+      <h3>Soto Padang</h3>
+      <button>Lihat Detail</button>
+    </div>
+  </div>
+
+  <div class="card" onclick="tampilkan('asam')">
+    <img class="card-img" src="https://i.imgur.com/cuId7fA.jpeg" alt="Asam Padeh">
+    <div class="card-body">
+      <div class="card-num">07</div>
+      <h3>Asam Padeh</h3>
+      <button>Lihat Detail</button>
+    </div>
+  </div>
+
+  <div class="card" onclick="tampilkan('itiak')">
+    <img class="card-img" src="https://i.imgur.com/ldOW1x3.jpeg" alt="Gulai Itiak">
+    <div class="card-body">
+      <div class="card-num">08</div>
+      <h3>Gulai Itiak</h3>
+      <button>Lihat Detail</button>
+    </div>
+  </div>
+
+  <div class="card" onclick="tampilkan('kapau')">
+    <img class="card-img" src="https://i.imgur.com/8KTnSqb.jpeg" alt="Nasi Kapau">
+    <div class="card-body">
+      <div class="card-num">09</div>
+      <h3>Nasi Kapau</h3>
+      <button>Lihat Detail</button>
+    </div>
+  </div>
+
+  <div class="card" onclick="tampilkan('sala')">
+    <img class="card-img" src="https://i.imgur.com/KWyVpBv.jpeg" alt="Sala Lauak">
+    <div class="card-body">
+      <div class="card-num">10</div>
+      <h3>Sala Lauak</h3>
+      <button>Lihat Detail</button>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div id="detail-wrapper">
+  <div class="detail-overlay" onclick="tutup()"></div>
+  <div class="detail-box" id="detail-box"></div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-title">© Makanan Khas Sumatera Barat · Ranah Minang</div>
+    <div class="footer-cr">
+      <span class="petal">🌸</span> cr. langzzx
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ══════════════════════════════
+   SAKURA FALLING PETALS
+══════════════════════════════ */
+(function() {
+  const canvas = document.getElementById('sakura-canvas');
+  const ctx = canvas.getContext('2d');
+  let petals = [];
+  let W, H;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Gambar kelopak sakura pakai canvas path
+  function drawPetal(ctx, x, y, size, angle, alpha) {
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.translate(x, y);
+    ctx.rotate(angle);
+
+    // warna pink acak
+    const colors = ['#FFB6D0','#FF85B3','#FFCFE3','#FF4D8D','#FFC2D4'];
+    const col = colors[Math.floor(Math.random() * colors.length) % colors.length];
+
+    ctx.beginPath();
+    // bentuk kelopak bunga: 2 lengkungan bezier
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(size * 0.5, -size * 0.5, size, -size * 0.3, size * 0.5, size * 0.5);
+    ctx.bezierCurveTo(size * 0.3, size * 0.8, -size * 0.3, size * 0.5, 0, 0);
+
+    ctx.fillStyle = col;
+    ctx.shadowColor = 'rgba(255,77,141,0.3)';
+    ctx.shadowBlur = 4;
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function createPetal() {
+    const size = Math.random() * 10 + 8;
+    return {
+      x: Math.random() * W,
+      y: -size * 2,
+      size,
+      speedY: Math.random() * 1.5 + 0.8,
+      speedX: Math.random() * 1.2 - 0.6,
+      angle: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.04,
+      swing: Math.random() * 0.8 + 0.3,
+      swingOffset: Math.random() * Math.PI * 2,
+      alpha: Math.random() * 0.5 + 0.4,
+      colorIdx: Math.floor(Math.random() * 5)
+    };
+  }
+
+  // Spawn awal
+  for (let i = 0; i < 35; i++) {
+    const p = createPetal();
+    p.y = Math.random() * H; // sebar merata dulu
+    petals.push(p);
+  }
+
+  let frame = 0;
+
+  function animate() {
+    ctx.clearRect(0, 0, W, H);
+    frame++;
+
+    // Tambah kelopak baru sesekali
+    if (frame % 18 === 0 && petals.length < 55) {
+      petals.push(createPetal());
+    }
+
+    const colors = ['#FFB6D0','#FF85B3','#FFCFE3','#FF4D8D','#FFC2D4'];
+
+    petals.forEach((p, i) => {
+      // gerak
+      p.y += p.speedY;
+      p.x += p.speedX + Math.sin(frame * 0.015 + p.swingOffset) * p.swing;
+      p.angle += p.spin;
+
+      // gambar
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(p.size * 0.5, -p.size * 0.5, p.size, -p.size * 0.3, p.size * 0.5, p.size * 0.5);
+      ctx.bezierCurveTo(p.size * 0.3, p.size * 0.8, -p.size * 0.3, p.size * 0.5, 0, 0);
+
+      ctx.fillStyle = colors[p.colorIdx];
+      ctx.shadowColor = 'rgba(255,77,141,0.25)';
+      ctx.shadowBlur = 6;
+      ctx.fill();
+      ctx.restore();
+
+      // reset kalau keluar layar
+      if (p.y > H + 20 || p.x < -30 || p.x > W + 30) {
+        petals[i] = createPetal();
+      }
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+})();
+
+/* ══════════════════════════════
+   DATA MAKANAN
+══════════════════════════════ */
+const data = {
+  sanjai: {
+    nama: "Kripik Sanjai",
+    komposisi: "Singkong, cabai, gula, garam.",
+    cara: "Singkong segar diiris tipis, dicuci bersih hingga getah hilang, digoreng kering, lalu diaduk dengan tumisan gula-cabai hingga berkaramel.",
+    img: "https://i.imgur.com/COhxE9g.jpeg"
+  },
+  rendang: {
+    nama: "Randang Daging Sapi",
+    komposisi: "Daging sapi, santan, cabai, bawang.",
+    cara: "Menumis bumbu halus (bawang, cabai, jahe, lengkuas) bersama daun kunyit, serai, dan daun jeruk hingga wangi. Masukkan daging sapi, aduk hingga berubah warna, lalu tuang santan kental. Masak dengan api kecil selama 4–5 jam hingga santan mengering dan bumbu menghitam.",
+    img: "https://i.imgur.com/H4kMh9m.jpeg"
+  },
+  dendeng: {
+    nama: "Dendeng Balado",
+    komposisi: "Daging sapi, cabai merah, bawang.",
+    cara: "Irisan daging tipis dibumbui rempah (ketumbar, bawang putih, lengkuas), lalu dikeringkan dengan cara dijemur atau dipanggang, dan digoreng sebentar sebelum disajikan.",
+    img: "https://i.imgur.com/fu8VxJo.jpeg"
+  },
+  ayam: {
+    nama: "Ayam Pop",
+    komposisi: "Ayam, bawang putih, garam.",
+    cara: "Ayam direbus hingga empuk (30–45 menit) kemudian digoreng hanya sebentar (10–30 detik) dalam minyak panas agar kulit tidak terlalu garing.",
+    img: "https://i.imgur.com/0knHVr5.jpeg"
+  },
+  sate: {
+    nama: "Sate Padang",
+    komposisi: "Daging sapi, rempah, kuah sate.",
+    cara: "Daging dipotong dadu, direndam dalam bumbu minimal 30 menit, ditusuk lidi, lalu dibakar di atas bara api sambil diolesi bumbu hingga matang kecoklatan. Disajikan dengan kuah kental khas Padang.",
+    img: "https://i.imgur.com/zHXk9V8.jpeg"
+  },
+  soto: {
+    nama: "Soto Padang",
+    komposisi: "Daging sapi, bihun, kuah kaldu.",
+    cara: "Daging sapi direbus untuk kaldu, bumbu halus (bawang merah/putih, kemiri, kunyit, jahe) ditumis hingga harum lalu disatukan dengan kaldu, serai, daun jeruk. Disajikan bersama bihun dan perkedel kentang.",
+    img: "https://i.imgur.com/pxLwbWa.jpeg"
+  },
+  asam: {
+    nama: "Asam Padeh",
+    komposisi: "Ikan, cabai, asam kandis.",
+    cara: "Metode rebusan tanpa santan dengan bumbu halus pedas, asam kandis, dan bumbu aromatik (daun kunyit, sereh, daun jeruk). Cocok untuk ikan laut segar.",
+    img: "https://i.imgur.com/cuId7fA.jpeg"
+  },
+  itiak: {
+    nama: "Gulai Itiak",
+    komposisi: "Itik, santan, cabai.",
+    cara: "Bebek diasap atau dibakar terlebih dahulu untuk menghilangkan aroma amis, kemudian bumbu halus hijau ditumis, lalu daging direbus dengan santan hingga empuk dan bumbu meresap.",
+    img: "https://i.imgur.com/ldOW1x3.jpeg"
+  },
+  kapau: {
+    nama: "Nasi Kapau",
+    komposisi: "Nasi, gulai nangka, ayam.",
+    cara: "Kunci utama adalah gulai kapau khas (gulai nangka muda + rebung) yang kaya rempah dengan santan kental, dilengkapi lauk seperti rendang atau ayam panggang.",
+    img: "https://i.imgur.com/8KTnSqb.jpeg"
+  },
+  sala: {
+    nama: "Sala Lauak",
+    komposisi: "Tepung beras, ikan asin.",
+    cara: "Tepung beras disangrai dicampur bumbu halus (cabai, bawang, kunyit, jahe, lengkuas), ikan asin/teri, dan daun kunyit, diseduh air mendidih, dibentuk bulat kecil lalu digoreng garing.",
+    img: "https://i.imgur.com/KWyVpBv.jpeg"
+  }
+};
+
+function tampilkan(id) {
+  const d = data[id];
+  if (!d) return;
+  document.getElementById('detail-box').innerHTML = `
+    <div class="detail-header">
+      <button class="close-btn" onclick="tutup()">✕</button>
+      <div class="tag">Makanan Khas Minang</div>
+      <h2>${d.nama}</h2>
+    </div>
+    <img class="detail-img" src="${d.img}" alt="${d.nama}" onerror="this.style.display='none'">
+    <div class="detail-content">
+      <div class="detail-section">
+        <div class="detail-section-label">Komposisi</div>
+        <p>${d.komposisi}</p>
+      </div>
+      <div class="detail-section">
+        <div class="detail-section-label">Cara Membuat</div>
+        <p>${d.cara}</p>
+      </div>
+    </div>
+  `;
+  document.getElementById('detail-wrapper').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function tutup() {
+  document.getElementById('detail-wrapper').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') tutup(); });
+</script>
+
+</body>
+</html>
